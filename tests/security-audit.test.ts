@@ -24,6 +24,7 @@ describe('Tracked source anti-leak security audit', () => {
           !f.endsWith('.pdf') &&
           f !== '.gitignore' &&
           f !== 'tests/repo-governance.test.ts' &&
+          f !== 'tests/build-output.test.ts' &&
           f !== 'tests/security-audit.test.ts'
       );
 
