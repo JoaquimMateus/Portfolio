@@ -1,0 +1,32 @@
+# Variáveis de ambiente e segredos
+.env
+.env.*
+*.pem
+*.key
+*token*
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+.next/
+.astro/
+.vercel/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Pastas locais de agentes/ferramentas
+.agent/
+.agents/
+.antigravity/
+.superpowers/
+docs/superpowers/
+
+# Guias e notas locais de trabalho
+GUIA_GITHUB.md
+GUIA_SUPERPOWERS.md
+CONTRIBUICOES_ALUGAPP.md
+estudo_de_caso_painel_de_satisfa_o_e_governan_a_de_csat.md
