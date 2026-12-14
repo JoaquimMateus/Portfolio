@@ -1,0 +1,59 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section id="contato" class="bg-white py-16">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50/70 via-white to-slate-50 p-8 text-center shadow-sm sm:p-10">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Disponível para Oportunidades</p>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        Vamos conversar sobre Análise de Dados &amp; BI?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Aberto a posições de <strong>Analista de Dados Jr</strong> ou <strong>Analista de BI Jr</strong> (presencial/híbrido em Brasília-DF ou remoto).
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          class="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-700 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-violet-600/25 transition hover:from-violet-700 hover:to-violet-800"
+        >
+          Enviar E-mail
+        </a>
+
+        <button
+          type="button"
+          data-copy-email={PROFILE.email}
+          class="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:bg-violet-50"
+        >
+          <span data-copy-label>Copiar e-mail</span>
+        </button>
+
+        <a
+          href={PROFILE.cvUrl}
+          download="Mateus_Joaquim_Oliveira_Rocha_CV.pdf"
+          class="inline-flex items-center justify-center rounded-xl border border-violet-200 bg-violet-50 px-5 py-3 text-sm font-semibold text-violet-800 transition hover:bg-violet-100"
+        >
+          ↓ Baixar Currículo (PDF)
+        </a>
+      </div>
+
+      <p data-copy-status aria-live="polite" class="mt-3 min-h-5 text-xs font-medium text-violet-700"></p>
+
+      <div class="mt-4 flex items-center justify-center gap-6 text-sm font-semibold text-slate-600">
+        <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-violet-700">
+          LinkedIn ↗
+        </a>
+        <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-violet-700">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-500">
+  <div class="mx-auto max-w-6xl px-4">
+    <p>© {new Date().getFullYear()} {PROFILE.fullName} · Portfólio de Análise de Dados &amp; BI</p>
+  </div>
+</footer>

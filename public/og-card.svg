@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#fafafe" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="104" y="160" fill="#7c3aed" font-family="system-ui, sans-serif" font-size="22" font-weight="700">PORTFÓLIO DE ANÁLISE DE DADOS &amp; BI</text>
+  <text x="104" y="235" fill="#0f172a" font-family="system-ui, sans-serif" font-size="48" font-weight="800">Mateus Joaquim Oliveira Rocha</text>
+  <text x="104" y="305" fill="#475569" font-family="system-ui, sans-serif" font-size="26">Power BI · Microsoft Fabric · DAX · Star Schema · Python ETL · PostgreSQL</text>
+  <rect x="104" y="380" width="260" height="64" rx="14" fill="#7c3aed"/>
+  <text x="234" y="420" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Azure DP-900</text>
+</svg>

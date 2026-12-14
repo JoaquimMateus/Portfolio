@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import TimelineSection from '../components/TimelineSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
+import { PROJECTS } from '../data/portfolio';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main>
+    <Hero />
+    <ProjectsSection />
+    <SkillsSection />
+    <TimelineSection />
+    <ContactFooter />
+  </main>
+
+  {PROJECTS.map((project) => <CaseStudyDrawer project={project} />)}
+
+  <script>
+    import { initPreviewToggle, initCopyEmail } from '../lib/interactions';
+    import { initCaseStudyDrawers } from '../lib/drawer';
+
+    initPreviewToggle();
+    initCopyEmail();
+    initCaseStudyDrawers();
+  </script>
+</BaseLayout>
