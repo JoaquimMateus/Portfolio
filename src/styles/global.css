@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --surface: #ffffff;
+    --surface-muted: #fafafe;
+    --ink: #0f172a;
+    --ink-muted: #475569;
+    --accent: #7c3aed;
+    --accent-strong: #6d28d9;
+    --accent-soft: #f5f3ff;
+    --accent-border: #ddd6fe;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background-color: var(--surface);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 76% 36%, rgba(124, 58, 237, 0.11), transparent 48%),
+    radial-gradient(circle at 20% 15%, rgba(109, 40, 217, 0.05), transparent 40%),
+    #ffffff;
+}
+
+[data-series="legacy"] {
+  opacity: 0.25;
+  transition: opacity 180ms ease;
+}
+
+[data-series="legacy"][data-highlighted="true"] {
+  opacity: 0.95;
+}
+
+/* Top-layer <dialog> drawer + scroll containment + progressive exit animation */
+dialog.case-drawer {
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-drawer {
+    transform: translateX(2.5rem);
+  }
+}
+
+dialog.case-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 23 42 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.case-drawer[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(2.5rem);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(15 23 42 / 0.45);
+
+    @starting-style {
+      background-color: rgb(15 23 42 / 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.case-drawer,
+  dialog.case-drawer::backdrop {
+    transition-duration: 80ms;
+  }
+}

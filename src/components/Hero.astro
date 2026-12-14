@@ -1,0 +1,62 @@
+---
+import { PROFILE } from '../data/portfolio';
+import LiveAnalyticsPreview from './LiveAnalyticsPreview.astro';
+---
+
+<section id="inicio" class="hero-glow relative overflow-hidden border-b border-slate-100">
+  <div class="dot-grid-bg pointer-events-none absolute inset-0 opacity-65" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+    <div class="lg:col-span-6">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-bold tracking-wide text-violet-700">
+        <span aria-hidden="true">✦</span>
+        <span>{PROFILE.roleBadge}</span>
+      </div>
+
+      <p class="mb-2 text-sm font-semibold text-slate-600">
+        {PROFILE.fullName} · {PROFILE.location}
+      </p>
+
+      <h1
+        id="conteudo-principal"
+        tabindex="-1"
+        class="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+      >
+        {PROFILE.heroTitle}
+      </h1>
+
+      <p class="mb-7 max-w-xl text-base leading-relaxed text-slate-600">
+        {PROFILE.heroSubtitle}
+      </p>
+
+      <div class="mb-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projetos"
+          class="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-700 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-violet-600/25 transition hover:from-violet-700 hover:to-violet-800"
+        >
+          Explorar Projetos
+        </a>
+        <a
+          href="#contato"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:bg-violet-50/60"
+        >
+          Fale Comigo
+        </a>
+      </div>
+
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {
+          PROFILE.kpis.map((kpi) => (
+            <div class="rounded-xl border border-slate-200/80 bg-white/85 px-3.5 py-2.5 shadow-xs backdrop-blur-xs">
+              <dt class="text-xs font-medium text-slate-500">{kpi.label}</dt>
+              <dd class="mt-0.5 text-lg font-extrabold tracking-tight text-slate-900">{kpi.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="lg:col-span-6">
+      <LiveAnalyticsPreview />
+    </div>
+  </div>
+</section>

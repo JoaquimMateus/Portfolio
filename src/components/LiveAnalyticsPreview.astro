@@ -1,0 +1,132 @@
+---
+import { CSAT_SIMULATION } from '../data/portfolio';
+---
+
+<div
+  data-analytics-preview
+  class="relative rounded-2xl border border-violet-200/80 bg-white p-4 shadow-[0_20px_50px_rgba(109,40,217,0.12)] sm:p-5"
+>
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+      <span class="h-2.5 w-2.5 rounded-full bg-violet-600 ring-4 ring-violet-100" aria-hidden="true"></span>
+      <span>Live Analytics Preview · Governança CSAT</span>
+    </div>
+    <span class="rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 border border-violet-200">
+      {CSAT_SIMULATION.badge}
+    </span>
+  </div>
+
+  <!-- Interactive Comparison Box -->
+  <div class="mb-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <p class="text-xs font-bold text-slate-900">{CSAT_SIMULATION.title}</p>
+      <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px]" role="group" aria-label="Modo de visualização do indicador CSAT">
+        <button
+          type="button"
+          data-csat-mode="official"
+          aria-pressed="true"
+          class="rounded-md px-2 py-1 font-semibold transition-colors aria-[pressed=true]:bg-violet-600 aria-[pressed=true]:text-white text-slate-600 hover:text-slate-900"
+        >
+          Top 2 Box
+        </button>
+        <button
+          type="button"
+          data-csat-mode="compare"
+          aria-pressed="false"
+          class="rounded-md px-2 py-1 font-semibold transition-colors aria-[pressed=true]:bg-violet-600 aria-[pressed=true]:text-white text-slate-600 hover:text-slate-900"
+        >
+          Comparar Média × 20
+        </button>
+      </div>
+    </div>
+
+    <p
+      data-csat-caption
+      data-text-official={CSAT_SIMULATION.subtitleOfficial}
+      data-text-compare={CSAT_SIMULATION.subtitleCompare}
+      class="mb-2 text-[11px] leading-snug text-slate-600"
+    >
+      {CSAT_SIMULATION.subtitleOfficial}
+    </p>
+
+    <svg
+      viewBox="0 0 340 100"
+      role="img"
+      aria-label="Gráfico comparativo entre CSAT oficial Top 2 Box em alta e cálculo legado Média vezes 20"
+      class="h-24 w-full overflow-visible"
+    >
+      <title>Evolução ilustrativa do CSAT Top 2 Box (64% para 78%) vs. cálculo legado Média x 20</title>
+      <defs>
+        <linearGradient id="csatVioletFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <line x1="16" y1="82" x2="324" y2="82" stroke="#e2e8f0" stroke-width="1" />
+
+      <g data-series="legacy" data-highlighted="false">
+        <path
+          d="M16,20 C115,23 215,27 324,35"
+          fill="none"
+          stroke="#ef4444"
+          stroke-width="2"
+          stroke-dasharray="5 4"
+        />
+        <text x="242" y="47" fill="#dc2626" font-size="9.5" font-weight="700">Média × 20 (-5 pp)</text>
+      </g>
+
+      <path d="M16,66 C115,58 215,38 324,18 L324,82 L16,82 Z" fill="url(#csatVioletFill)" />
+      <path d="M16,66 C115,58 215,38 324,18" fill="none" stroke="#7c3aed" stroke-width="2.75" stroke-linecap="round" />
+      <circle cx="16" cy="66" r="3.5" fill="#7c3aed" />
+      <circle cx="118" cy="57" r="3.5" fill="#7c3aed" />
+      <circle cx="221" cy="39" r="3.5" fill="#7c3aed" />
+      <circle cx="324" cy="18" r="4.5" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5" />
+
+      <text x="12" y="95" fill="#64748b" font-size="9">2023</text>
+      <text x="108" y="95" fill="#64748b" font-size="9">2024</text>
+      <text x="210" y="95" fill="#64748b" font-size="9">2025</text>
+      <text x="304" y="95" fill="#6d28d9" font-size="9" font-weight="700">2026</text>
+    </svg>
+
+    <div class="mt-2 flex flex-wrap gap-1.5">
+      {
+        CSAT_SIMULATION.pills.map((pill) => (
+          <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+            {pill}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Bottom Mini-Widgets -->
+  <div class="grid grid-cols-2 gap-3">
+    <div class="rounded-xl border border-slate-100 bg-white p-3">
+      <p class="text-xs font-bold text-slate-900">Star Schema</p>
+      <p class="mb-2 text-[11px] text-slate-500">dCalendario · dGrupos · dNivel</p>
+      <svg viewBox="0 0 140 46" class="h-10 w-full" aria-hidden="true">
+        <circle cx="24" cy="11" r="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+        <circle cx="24" cy="35" r="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+        <circle cx="116" cy="23" r="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+        <rect x="54" y="13" width="32" height="20" rx="5" fill="#7c3aed" />
+        <line x1="31" y1="13" x2="54" y2="20" stroke="#a78bfa" stroke-width="1.5" />
+        <line x1="31" y1="33" x2="54" y2="26" stroke="#a78bfa" stroke-width="1.5" />
+        <line x1="86" y1="23" x2="109" y2="23" stroke="#a78bfa" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <div class="rounded-xl border border-slate-100 bg-white p-3">
+      <p class="text-xs font-bold text-slate-900">ETL &amp; SQL em Produção</p>
+      <p class="mb-2 text-[11px] text-slate-500">Upsert Idempotente &amp; Migrations</p>
+      <div class="flex h-10 items-end gap-1.5 pt-1" aria-hidden="true">
+        <span class="h-[46%] flex-1 rounded-t bg-violet-200"></span>
+        <span class="h-[72%] flex-1 rounded-t bg-violet-500"></span>
+        <span class="h-[58%] flex-1 rounded-t bg-violet-300"></span>
+        <span class="h-[88%] flex-1 rounded-t bg-violet-600"></span>
+        <span class="h-[66%] flex-1 rounded-t bg-violet-400"></span>
+        <span class="h-full flex-1 rounded-t bg-violet-700"></span>
+      </div>
+    </div>
+  </div>
+</div>

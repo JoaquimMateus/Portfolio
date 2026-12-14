@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.fullName} | Portfólio de Analista de Dados & BI`,
+  description = 'Portfólio de Análise de Dados, Business Intelligence (Power BI & Microsoft Fabric), Modelagem Dimensional/Relacional (Star Schema & PostgreSQL) e Pipelines ETL em Python.',
+} = Astro.props;
+
+const personSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.fullName,
+  jobTitle: 'Analista de Dados Jr / Analista de BI Jr',
+  url: 'https://github.com/JoaquimMateus',
+  email: `mailto:${PROFILE.email}`,
+  sameAs: [PROFILE.linkedinUrl, PROFILE.githubUrl],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Brasília',
+    addressRegion: 'DF',
+    addressCountry: 'BR',
+  },
+  knowsAbout: [
+    'Power BI',
+    'DAX',
+    'Modelagem Dimensional',
+    'Star Schema',
+    'PostgreSQL',
+    'Python',
+    'ETL',
+    'Microsoft Fabric',
+    'Azure Data Fundamentals (DP-900)',
+  ],
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-card.svg" />
+    <meta name="theme-color" content="#7c3aed" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={personSchema} />
+  </head>
+  <body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-violet-100 selection:text-violet-900">
+    <a
+      href="#conteudo-principal"
+      class="visually-hidden fixed top-3 left-3 z-50 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white shadow-lg"
+    >
+      Pular para o conteúdo principal
+    </a>
+    <slot />
+  </body>
+</html>
