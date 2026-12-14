@@ -1,0 +1,100 @@
+---
+import { PROJECTS, TECH_STRIP } from '../data/portfolio';
+---
+
+<section id="projetos" class="bg-[#fafafe] py-16 border-b border-slate-100">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        Projetos em Destaque
+      </h2>
+      <p class="mt-2 text-sm text-slate-600 sm:text-base">
+        Casos reais de análise de dados, modelagem dimensional e relacional, e automação ETL para Business Intelligence.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        PROJECTS.map((project) => (
+          <article class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md hover:shadow-violet-900/5">
+            <div>
+              <div class="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold text-violet-700">{project.category}</p>
+                  <h3 class="mt-1 text-lg font-extrabold leading-snug text-slate-900">
+                    {project.title}
+                  </h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-violet-100 bg-violet-50 text-violet-700"
+                >
+                  {project.diagramType === 'star-schema' && (
+                    <svg viewBox="0 0 36 24" class="h-6 w-8 fill-none stroke-current" stroke-width="1.8">
+                      <path d="M4 19L12 12L20 15L32 5" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="32" cy="5" r="2" class="fill-current" />
+                    </svg>
+                  )}
+                  {project.diagramType === 'etl-pipeline' && (
+                    <svg viewBox="0 0 36 24" class="h-6 w-8 fill-none stroke-current" stroke-width="1.8">
+                      <rect x="2" y="4" width="8" height="6" rx="1.5" />
+                      <rect x="2" y="14" width="8" height="6" rx="1.5" />
+                      <rect x="26" y="9" width="8" height="6" rx="1.5" />
+                      <path d="M10 7h6v10h-6M16 12h10" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {project.diagramType === 'er-relational' && (
+                    <svg viewBox="0 0 36 24" class="h-6 w-8 fill-none stroke-current" stroke-width="1.8">
+                      <ellipse cx="18" cy="6" rx="10" ry="3.5" />
+                      <path d="M8 6v12c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5V6" />
+                      <path d="M8 12c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-slate-600">
+                {project.cardSummary}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+              <ul class="flex flex-wrap gap-1.5" role="list" aria-label={`Tecnologias de ${project.title}`}>
+                {project.tags.slice(0, 3).map((tag) => (
+                  <li class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                data-open-case={project.id}
+                class="shrink-0 cursor-pointer text-xs font-bold text-violet-700 transition-colors hover:text-violet-900"
+              >
+                Ver Caso <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Tech Strip -->
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-2xs">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-extrabold tracking-wide text-slate-900">Tecnologias &amp; Ferramentas:</span>
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600" role="list">
+          {
+            TECH_STRIP.map((tech) => (
+              <li class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-violet-500" aria-hidden="true"></span>
+                <span>{tech}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
