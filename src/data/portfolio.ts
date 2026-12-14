@@ -266,9 +266,12 @@ ON DUPLICATE KEY UPDATE
       label: 'Abrir Diagrama EER Completo (MySQL Workbench · PDF)',
     },
     modelingHighlights: [
-      'Locks transacionais pg_advisory_xact_lock impedindo reservas concorrentes conflitantes.',
-      'Recálculo server-side de preços (mensal 30d, semanal 7d e diária) no fuso America/Sao_Paulo.',
-      'Auditoria imutável sem permissão de UPDATE/DELETE para rastreabilidade completa.',
+      '20261125_chat_mensagens_blindagem.sql (94 linhas): índice composto (idsolicitacao, criado_em, idmensagem), carimbo temporal no servidor e imutabilidade (REVOKE UPDATE + trigger).',
+      '20261125_fluxo_aluguel_blindagem.sql (762 linhas): cálculo de blocos 30d/7d/diária no servidor, fuso America/Sao_Paulo, pg_advisory_xact_lock contra double-booking e bloqueio de exclusão ativa.',
+      '20261125_mercadopago_pagamentos.sql (684 linhas): isolamento financeiro para service_role, fila durável mp_webhook_queue, deduplicação idempotente (webhook_eventos) e alertas operacionais.',
+      '20261125_notificacoes_plataforma.sql (436 linhas): tabela notificacoes_app com triggers automáticos de eventos e proteção de colunas contra adulteração pelo cliente.',
+      '20261126_admin_blindagem.sql (552 linhas): trilha de auditoria imutável admin_audit_logs, proteção de colunas em public.users e RPCs administrativas SECURITY DEFINER.',
+      '20261206_split_pagamentos_mp_v1.sql (1.001 linhas + rollback 24 linhas): schema privado.contas_recebedor com criptografia via Vault, tabela config_tarifas_pagamento e conciliação exata em centavos.',
     ],
     codeBlocks: [
       {
