@@ -6,7 +6,7 @@ Site estático de alta performance desenvolvido em **Astro 5 + TypeScript + Tail
 
 1. **Governança & Reestruturação de CSAT (Power BI & DAX):** consolidação histórica bilíngue (PT/EN), *Star Schema*, matriz de elegibilidade (`Grupo × Produto`) e auditoria estatística (*Top 2 Box* vs. `Média × 20`) com base sintética anonimizada.
 2. **Pipeline ETL — PFAT Bimestral (Dataprev):** automação em Python (`Pandas`, `SQLAlchemy`) com persistência histórica idempotente em MariaDB e suíte de testes em `Pytest` ([repositório](https://github.com/JoaquimMateus/Pfat_Bimestral)).
-3. **Arquitetura de Dados — AlugApp (PostgreSQL):** modelagem Entidade-Relacionamento (+3.500 linhas de SQL em 6 migrations), conciliação financeira exata em centavos, locks transacionais e trilha de auditoria imutável ([repositório](https://github.com/AlugApp/AlugApp)).
+3. **Arquitetura de Dados — AlugApp (PostgreSQL):** modelagem Entidade-Relacionamento (6 migrations de blindagem e split), conciliação financeira exata em centavos, locks transacionais e trilha de auditoria imutável ([repositório](https://github.com/AlugApp/AlugApp)).
 
 ## Comandos Locais
 

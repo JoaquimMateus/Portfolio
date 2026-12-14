@@ -51,7 +51,7 @@ export const PROFILE = {
     'Graduando em Ciência da Computação com vivência prática em Business Intelligence (Power BI & Microsoft Fabric), modelagem dimensional e relacional, automação de pipelines ETL em Python e governança de indicadores executivos.',
   kpis: [
     { value: '3 Painéis', label: 'Executivos via Fabric (Dataprev)' },
-    { value: '3.5k+ SQL', label: 'Modelagem Relacional em Produção' },
+    { value: '6 Migrations', label: 'Modelagem Relacional em Produção' },
     { value: 'DP-900', label: 'Certificado Microsoft Azure Data' },
   ],
 } as const;
@@ -243,7 +243,7 @@ ON DUPLICATE KEY UPDATE
     category: 'Modelagem Relacional & SQL em Produção',
     title: 'Arquitetura de Dados — AlugApp',
     cardSummary:
-      'Modelagem E-R em PostgreSQL (+3.500 linhas de SQL em 6 migrations), conciliação financeira exata em centavos, trilha de auditoria imutável e métricas analíticas.',
+      'Modelagem E-R em PostgreSQL (6 migrations de blindagem e split), conciliação financeira exata em centavos, trilha de auditoria imutável e métricas analíticas.',
     tags: ['PostgreSQL', 'Modelagem E-R', 'SQL Avançado', 'Governança & Auditoria', 'Supabase'],
     diagramType: 'er-relational',
     repoUrl: 'https://github.com/AlugApp/AlugApp',
@@ -254,7 +254,7 @@ ON DUPLICATE KEY UPDATE
       'Exigência de trilha de auditoria imutável e controle de acesso em nível de linha (RLS) para proteção de dados sensíveis.',
     ],
     impactBullets: [
-      '6 migrations principais somando 3.529 linhas de SQL em produção, com integridade referencial, triggers e locks transacionais (pg_advisory_xact_lock).',
+      '6 migrations principais em produção, com integridade referencial, triggers e locks transacionais (pg_advisory_xact_lock).',
       'Conciliação financeira determinística em centavos inteiros separando receita líquida, taxa de intermediação e tarifa do meio de pagamento.',
       'Trilha de auditoria imutável (admin_audit_logs) e visões analíticas seguras para acompanhamento de indicadores operacionais.',
     ],
