@@ -28,6 +28,10 @@ export interface CaseStudyProject {
   modelingTitle: string;
   modelingSummary: string;
   modelingHighlights: string[];
+  diagramPdf?: {
+    url: string;
+    label: string;
+  };
   codeBlocks: ProjectCodeBlock[];
   screenshots?: ProjectScreenshot[];
 }
@@ -256,7 +260,11 @@ ON DUPLICATE KEY UPDATE
     ],
     modelingTitle: 'Modelo Entidade-Relacionamento (DER) & Integridade no PostgreSQL',
     modelingSummary:
-      'Transposição do Modelo E-R para tabelas relacionais normalizadas com proteção de colunas sensíveis, máquina de estados validada no servidor e schema privado isolado para credenciais.',
+      'Transposição do Modelo E-R (desenhado originalmente no MySQL Workbench) para tabelas relacionais normalizadas com proteção de colunas sensíveis, máquina de estados validada no servidor e schema privado isolado para credenciais.',
+    diagramPdf: {
+      url: '/diagrams/DiagramaERR_Alugapp.pdf',
+      label: 'Abrir Diagrama EER Completo (MySQL Workbench · PDF)',
+    },
     modelingHighlights: [
       'Locks transacionais pg_advisory_xact_lock impedindo reservas concorrentes conflitantes.',
       'Recálculo server-side de preços (mensal 30d, semanal 7d e diária) no fuso America/Sao_Paulo.',
